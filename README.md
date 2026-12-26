@@ -2,6 +2,9 @@
 
 一个纯静态、开箱即用的《碧蓝幻想（GBF）》中文攻略查询网站，整合 **68 个常驻/高难 Boss、225 套公开配队与武器盘**，并新增 **「2026 新手进阶提升指引」** 与 **「攻略站覆盖审计报告」** 两大板块，支持直接托管到 GitHub Pages 在线访问。
 
+- **GitHub 仓库**：[Ariel-popcorn/-gbf--guide-2026](https://github.com/Ariel-popcorn/-gbf--guide-2026)
+- **在线访问（开启 GitHub Pages 后）**：`https://ariel-popcorn.github.io/-gbf--guide-2026/`
+
 ---
 
 ## 核心功能一览
