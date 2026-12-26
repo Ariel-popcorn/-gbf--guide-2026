@@ -15,6 +15,7 @@
   let activeStage = 'mid';
   try { activeStage = localStorage.getItem(STAGE_KEY) || 'mid'; } catch (e) {}
   let activeSubTab = 'roadmap';
+  let activeMenuFilter = 'all';
 
   function saveChecks() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {}
@@ -455,28 +456,100 @@
   }
 
   function renderRoutinesPane() {
-    const block = (key, title, sub, list) => `
+    const hotspots = G.routines.menuHotspots || [];
+    /* 仿 GBF My Page 交互入口位置示意图：点哪个入口，下方立刻高亮/筛选对应日课 */
+    const mapHTML = `
+      <div class="g26-panel g26-mypage-panel">
+        <div class="g26-box-title">游戏主页（My Page）入口位置示意图 — 点任意按钮筛选对应日课，照着点不迷路！</div>
+        <div class="g26-mypage-mock">
+          <div class="g26-mp-topbar">
+            <span>GBF マイページ（主页）</span>
+            <button type="button" class="g26-mp-btn is-menu ${activeMenuFilter === 'coop' ? 'active' : ''}" data-g26-menu="coop">
+              <b>Menu → 共闘</b><small>右上角进共斗领 50 石</small>
+            </button>
+          </div>
+          <div class="g26-mp-stage">
+            <button type="button" class="g26-mp-side ${activeMenuFilter === 'mission' ? 'active' : ''}" data-g26-menu="mission">
+              <span class="g26-mp-badge">准镜</span>
+              <b>ミッション</b>
+              <small>Skyscope 周常100石 / 月常</small>
+            </button>
+            <button type="button" class="g26-mp-banner ${activeMenuFilter === 'event' ? 'active' : ''}" data-g26-menu="event">
+              <span class="g26-mp-badge">活动</span>
+              <b>イベントバナー（中部活动横幅）</b>
+              <small>每天点这里蹭 5 次救援领 50 宝晶石</small>
+            </button>
+          </div>
+          <div class="g26-mp-dock">
+            <button type="button" class="g26-mp-dockbtn is-primary ${activeMenuFilter === 'quest' ? 'active' : ''}" data-g26-menu="quest">
+              <b>クエスト (Quest)</b><small>Pro扫荡 / M3自发 / 沙盒月替</small>
+            </button>
+            <div class="g26-mp-dockbtn is-dim"><b>編成 (Party)</b><small>切普通/Extra盘</small></div>
+            <div class="g26-mp-dockbtn is-dim"><b>強化 (Upgrade)</b><small>LB/觉醒/圣遗物</small></div>
+            <button type="button" class="g26-mp-dockbtn is-shop ${activeMenuFilter === 'shop' ? 'active' : ''}" data-g26-menu="shop">
+              <b>ショップ (Shop)</b><small>每日半红 / 光辉 / 月初必换</small>
+            </button>
+          </div>
+        </div>
+        <div class="g26-mp-filters">
+          ${hotspots.map(h => `<button type="button" class="g26-mini-btn ${activeMenuFilter === h.key ? 'active' : ''}" data-g26-menu="${esc(h.key)}">${esc(h.jp)} · ${esc(h.zh)}</button>`).join('')}
+        </div>
+      </div>`;
+
+    const renderStepFlow = steps => {
+      if (!steps || !steps.length) return '';
+      return `<div class="g26-path-flow">
+        ${steps.map((st, idx) => `
+          <div class="g26-path-node type-${esc(st.type || 'btn')}">
+            <span class="g26-path-step">${idx + 1}</span>
+            <div class="g26-path-txt"><b>${esc(st.jp)}</b><small>${esc(st.zh)}</small></div>
+          </div>
+          ${idx < steps.length - 1 ? '<span class="g26-path-arrow">➜</span>' : ''}
+        `).join('')}
+      </div>`;
+    };
+
+    const block = (key, title, sub, list) => {
+      const filtered = activeMenuFilter === 'all' ? list : list.filter(it => it.menu === activeMenuFilter);
+      if (!filtered.length) return '';
+      const doneCnt = filtered.filter(it => checks[it.id]).length;
+      return `
       <div class="g26-panel">
         <div class="g26-chk-head">
-          <div><div class="g26-box-title" style="margin:0">${esc(title)}</div><div class="g26-ov-sub">${esc(sub)}</div></div>
+          <div><div class="g26-box-title" style="margin:0">${esc(title)} <span style="font-weight:400;font-size:12px;color:#7a6a4a">（已完成 ${doneCnt}/${filtered.length}）</span></div><div class="g26-ov-sub">${esc(sub)}</div></div>
           <button type="button" class="g26-mini-btn" data-g26-reset-routine="${esc(key)}">重置勾选</button>
         </div>
-        <div class="g26-chk-list">
-          ${list.map(it => {
+        <div class="g26-rt-list">
+          ${filtered.map(it => {
             const on = !!checks[it.id];
-            return `<label class="g26-chk-item ${on ? 'is-done' : ''}">
-              <input type="checkbox" data-g26-chk="${esc(it.id)}" ${on ? 'checked' : ''}>
-              ${it.icon ? `<img class="g26-rt-ico" src="${esc(it.icon)}" alt="" loading="lazy">` : ''}
-              <span class="g26-chk-txt">${esc(it.text)}</span>
-            </label>`;
+            return `<div class="g26-rt-card ${on ? 'is-done' : ''}">
+              <label class="g26-rt-top">
+                <input type="checkbox" data-g26-chk="${esc(it.id)}" ${on ? 'checked' : ''}>
+                ${it.icon ? `<img class="g26-rt-ico-lg" src="${esc(it.icon)}" alt="" loading="lazy">` : ''}
+                <div class="g26-rt-meta">
+                  <div class="g26-rt-title">${esc(it.title || it.text)}</div>
+                  <div class="g26-rt-badges">
+                    ${it.reward ? `<span class="g26-rt-reward">奖励：${esc(it.reward)}</span>` : ''}
+                    ${it.reset ? `<span class="g26-rt-reset">重置：${esc(it.reset)}</span>` : ''}
+                  </div>
+                </div>
+              </label>
+              <div class="g26-rt-body">
+                <div class="g26-path-label">怎么点？（游戏内日文按钮 → 中文对照点击路径）</div>
+                ${renderStepFlow(it.steps)}
+                ${it.tip ? `<div class="g26-rt-tip"><b>实操贴士：</b>${esc(it.tip)}</div>` : ''}
+              </div>
+            </div>`;
           }).join('')}
         </div>
-      </div>
-    `;
+      </div>`;
+    };
+
     return `
-      ${block('daily', '每日必做（Daily · 建议 10～20 分钟）', '善用 Pro 扫荡，不要在低收益本上消耗热情。', G.routines.daily)}
-      ${block('weekly', '每周日课（Weekly）', '周一凌晨刷新，顺手拿齐宝晶石与荣誉上限。', G.routines.weekly)}
-      ${block('monthly', '每月重点（Monthly · 含 2026-09 沙盒月替）', '月初清商店，月中按自己节奏清沙盒月替与 Skyscope。', G.routines.monthly)}
+      ${mapHTML}
+      ${block('daily', '每日必做（Daily · 每天 04:00 重置，约 10～20 分钟）', '按下方按钮路径逐个点完即可，善用 Pro 扫荡和发野救援！', G.routines.daily)}
+      ${block('weekly', '每周日课（Weekly · 每周一 04:00 重置）', '很多周常打完日常自动达标，切记点进左侧 Mission 手动一键领取！', G.routines.weekly)}
+      ${block('monthly', '每月重点（Monthly · 每月 1 日 04:00 重置，含 2026-09 沙盒月替）', '月初 3 分钟扫完商店月限，月中顺手清沙盒月替与 Skyscope 月常。', G.routines.monthly)}
     `;
   }
 
@@ -615,6 +688,14 @@
       const list = G.routines[rr.dataset.g26ResetRoutine] || [];
       list.forEach(it => { delete checks[it.id]; });
       saveChecks();
+      renderGuide();
+      return;
+    }
+
+    const mf = e.target.closest && e.target.closest('[data-g26-menu]');
+    if (mf) {
+      const k = mf.dataset.g26Menu || 'all';
+      activeMenuFilter = (activeMenuFilter === k && k !== 'all') ? 'all' : k;
       renderGuide();
       return;
     }

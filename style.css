@@ -998,3 +998,59 @@ body b,body strong{font-family:var(--art-font);font-weight:700;letter-spacing:.2
 .g26-hexa-unit b{font-size:11px;color:#3a2a12;line-height:1.2}
 .g26-hexa-unit small{font-size:9.5px;color:#7c6a4a;line-height:1.2}
 .g26-rt-ico{width:32px;height:24px;border-radius:4px;object-fit:cover;border:1px solid #c9a45a;flex:none;margin-top:1px}
+
+/* ============ 2026-12-26c：每日/周/月日课 — GBF 主页位置示意图 & 手把手点击路径图示 ============ */
+.g26-mypage-panel{background:linear-gradient(180deg,#fffef9,#f8efe0)}
+.g26-mypage-mock{background:linear-gradient(180deg,#182338 0%,#1f2e4a 58%,#131b2c 100%);border:2px solid #b98a2e;border-radius:11px;padding:12px 14px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,230,160,.22),0 3px 10px rgba(0,0,0,.18)}
+.g26-mp-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,220,140,.25);padding-bottom:9px;margin-bottom:10px;font-size:12.5px;color:#f3dc9e;font-weight:bold}
+.g26-mp-btn,.g26-mp-side,.g26-mp-banner,.g26-mp-dockbtn{font-family:inherit;border-radius:8px;cursor:pointer;transition:.15s;text-align:left;color:#fff}
+.g26-mp-btn.is-menu{background:linear-gradient(180deg,#8b3a2e,#5c221a);border:1.5px solid #e0b45c;padding:5px 11px;display:flex;flex-direction:column;align-items:flex-end}
+.g26-mp-btn.is-menu b{font-size:12px;color:#fff3d1}
+.g26-mp-btn.is-menu small{font-size:10px;color:#f3d2a2}
+.g26-mp-stage{display:grid;grid-template-columns:180px 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:640px){.g26-mp-stage{grid-template-columns:1fr}}
+.g26-mp-side{background:linear-gradient(180deg,#29486b,#1b314c);border:1.5px solid #6fa6db;padding:10px 11px;display:flex;flex-direction:column;gap:3px}
+.g26-mp-banner{background:linear-gradient(135deg,#5a2c4d,#2f244d);border:1.5px solid #d48ec4;padding:10px 13px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.g26-mp-badge{display:inline-block;align-self:flex-start;font-size:10px;font-weight:bold;background:#e0b45c;color:#331c05;border-radius:4px;padding:0 6px;margin-bottom:2px}
+.g26-mp-side b,.g26-mp-banner b{font-size:13px;color:#fff7df}
+.g26-mp-side small,.g26-mp-banner small{font-size:11px;color:#d6e3f3}
+.g26-mp-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:680px){.g26-mp-dock{grid-template-columns:repeat(2,1fr)}}
+.g26-mp-dockbtn{padding:8px 10px;display:flex;flex-direction:column;gap:2px;border:1.5px solid #c9a24b;background:linear-gradient(180deg,#2c4166,#1b2a44)}
+.g26-mp-dockbtn.is-primary{background:linear-gradient(180deg,#2d6a4f,#1c4533);border-color:#74c69d}
+.g26-mp-dockbtn.is-shop{background:linear-gradient(180deg,#8a5a18,#5c3a0b);border-color:#f0c76e}
+.g26-mp-dockbtn.is-dim{opacity:.52;cursor:default;border-color:rgba(255,255,255,.2)}
+.g26-mp-dockbtn b{font-size:12.5px;color:#fff7df}
+.g26-mp-dockbtn small{font-size:10.5px;color:#d8e2ee}
+.g26-mp-btn:hover,.g26-mp-side:hover,.g26-mp-banner:hover,.g26-mp-dockbtn:not(.is-dim):hover{transform:translateY(-1px);box-shadow:0 0 0 2px rgba(243,210,122,.7)}
+.g26-mp-btn.active,.g26-mp-side.active,.g26-mp-banner.active,.g26-mp-dockbtn.active{box-shadow:0 0 0 2.5px #ffe28a,0 0 12px rgba(255,226,138,.45)}
+.g26-mp-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.g26-mini-btn.active{background:var(--border);color:#fff;border-color:var(--border)}
+
+/* 日课点击路径卡片 */
+.g26-rt-list{display:flex;flex-direction:column;gap:12px}
+.g26-rt-card{border:1.5px solid #decba4;border-radius:9px;background:#fffdf8;overflow:hidden;transition:.15s}
+.g26-rt-card.is-done{background:#f1f9f4;border-color:#a9d6bc}
+.g26-rt-card.is-done .g26-rt-title{text-decoration:line-through;color:#6f867a}
+.g26-rt-top{display:flex;align-items:center;gap:10px;padding:10px 13px;background:linear-gradient(90deg,#fbf4e3,#fffdf6);border-bottom:1px dashed #e2d1ae;cursor:pointer}
+.g26-rt-card.is-done .g26-rt-top{background:#e7f4ec}
+.g26-rt-top input{width:18px;height:18px;accent-color:#2e8b57;cursor:pointer;flex:none}
+.g26-rt-ico-lg{width:46px;height:36px;border-radius:6px;object-fit:cover;border:1.5px solid #b98a2e;background:#1c2233;flex:none}
+.g26-rt-meta{flex:1;min-width:0}
+.g26-rt-title{font-size:14px;font-weight:bold;color:#2b2b2b;line-height:1.4}
+.g26-rt-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.g26-rt-reward{font-size:11px;font-weight:bold;color:#1d5c3b;background:#e6f6ec;border:1px solid #a8d9bc;border-radius:5px;padding:1px 7px}
+.g26-rt-reset{font-size:11px;color:#7a5a18;background:#fbf0d4;border:1px solid #dfc17c;border-radius:5px;padding:1px 7px}
+.g26-rt-body{padding:10px 13px 12px}
+.g26-path-label{font-size:11.5px;font-weight:bold;color:#7a4a0c;margin-bottom:7px}
+.g26-path-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.g26-path-node{display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:7px;border:1.5px solid #4c6282;background:linear-gradient(180deg,#24344d,#182336);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.g26-path-node.type-home{background:linear-gradient(180deg,#3d4859,#27303d);border-color:#8899b0}
+.g26-path-node.type-hi{background:linear-gradient(180deg,#8c4f14,#5e3108);border-color:#f0c45e}
+.g26-path-node.type-reward{background:linear-gradient(180deg,#236b47,#15452d);border-color:#6fd19c}
+.g26-path-step{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:10.5px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center}
+.g26-path-txt{display:flex;flex-direction:column;line-height:1.25}
+.g26-path-txt b{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif !important;font-size:12px;color:#fff7df;letter-spacing:0}
+.g26-path-txt small{font-size:10.5px;color:#d6e3f3}
+.g26-path-arrow{color:#b98a2e;font-weight:bold;font-size:14px}
+.g26-rt-tip{margin-top:8px;font-size:12px;color:#4f4638;background:#faf5e8;border-left:3px solid var(--gold);padding:6px 9px;border-radius:0 6px 6px 0;line-height:1.6}

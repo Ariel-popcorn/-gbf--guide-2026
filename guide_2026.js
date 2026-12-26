@@ -329,24 +329,225 @@ window.GUIDE_2026 = {
     }
   },
 
-  /* 四、每日 / 每周 / 每月日课速查表（配游戏内小图标） */
+  /* 四、每日 / 每周 / 每月日课速查表（配游戏内按钮点击路径图示：日文原名 + 中文标注 + 领取提示） */
   routines: {
+    /* 顶部主页菜单入口速览（点击可筛选高亮对应入口的日课） */
+    menuHotspots: [
+      { key: 'all', jp: 'すべて表示', zh: '显示全部日课', pos: '全览' },
+      { key: 'quest', jp: 'クエスト', zh: '任务 / Pro扫荡 / 多人战 / 沙盒', pos: '主页左下大按钮' },
+      { key: 'coop', jp: '共闘', zh: '共斗每日 50 宝晶石', pos: 'Menu → 共闘' },
+      { key: 'mission', jp: 'ミッション', zh: 'Skyscope 周常/月常宝晶石', pos: '主页左侧准镜图标' },
+      { key: 'shop', jp: 'ショップ', zh: '商店每日半红 / 光辉 / 月初必换', pos: '主页右下/Menu' },
+      { key: 'event', jp: 'イベント', zh: '当期活动每日 5 次救援领石', pos: '主页中部活动横幅' }
+    ],
     daily: [
-      { id: 'd_pro', icon: 'assets/icons/raid-europa.png', text: '一键扫荡 Pro：M2 Pro + 星本（Angel Halo）Pro + 六龙单人 Pro（2 分钟清完）' },
-      { id: 'd_host', icon: 'assets/icons/raid-colossus-ira-omega.png', text: '自发当前最缺的副本：M3 方阵 3.0（刷 3-2-2）或 六龙 HL / 机神（优先自发房拿自发箱）' },
-      { id: 'd_arc', icon: 'assets/summons/2040243000.jpg', text: '清沙盒（Replicant Sandbox）AAP 自然回复，推进本月「沙盒月替任务」' },
-      { id: 'd_casino', icon: 'assets/jobs/Icon_job_450301.png', text: '共斗每日任务（拿 50 宝晶石与半红）+ 商店每日半红/种兑换' },
-      { id: 'd_event', icon: 'assets/icons/raid-odious-knowledge.png', text: '当期活动每日任务（剧情活动 / 四象 / 神灭战 / 古战场每日 5 次救援或自发）' }
+      {
+        id: 'd_pro',
+        menu: 'quest',
+        icon: 'assets/icons/raid-europa.png',
+        title: '一键扫荡 Pro（M2 Pro + 星本 Pro + 六龙单人 Pro）',
+        reward: 'M2武/球 · 星本十天素材 · 六龙素材',
+        reset: '每天 04:00（北京时间）',
+        text: '2 分钟直接拿满日常基础素材，完全不用手打。',
+        steps: [
+          { jp: 'マイページ', zh: '游戏主页', type: 'home' },
+          { jp: 'クエスト', zh: '左下「任务」', type: 'btn' },
+          { jp: 'Proクエスト', zh: '顶部「Pro 扫荡」', type: 'hi' },
+          { jp: 'レガリア / ヘイロー / 六竜', zh: '勾选已解锁的 Pro 本', type: 'btn' },
+          { jp: 'スキップ実行', zh: '一键跳过直接领箱', type: 'reward' }
+        ],
+        tip: '还没开 Pro 扫荡？先各手动通关对应条件（如星本累计/六龙单人全通），解锁后永久每天 1 键跳过！'
+      },
+      {
+        id: 'd_coop',
+        menu: 'coop',
+        icon: 'assets/jobs/Icon_job_450301.png',
+        title: '共斗每日任务（拿 50 宝晶石 + 共斗点 + 半红）',
+        reward: '共斗点 · 50 宝晶石 · 半红/碧空',
+        reset: '每天 04:00（北京时间）',
+        text: '最容易漏掉的稳定白嫖石与素材来源，照着下面 5 步点：',
+        steps: [
+          { jp: 'マイページ', zh: '游戏主页', type: 'home' },
+          { jp: 'Menu → 共闘', zh: '右上 Menu 进「共斗」', type: 'hi' },
+          { jp: 'ミッション', zh: '点左侧「每日任务」看条件', type: 'btn' },
+          { jp: 'ルーム作成 / 検索', zh: '开房或进房打 N1-1 / EX1-3', type: 'btn' },
+          { jp: '一括受取', zh: '回任务页点「一键领取」', type: 'reward' }
+        ],
+        tip: '共斗每日任务通常给 3 条（如打 3 次/5 次共斗、当房主 1 次），做完 3 天攒满进度条还能在共斗商店换宝晶石/抽奖券；一个人也能建房直接开 N1-1 1 回合秒完！'
+      },
+      {
+        id: 'd_host',
+        menu: 'quest',
+        icon: 'assets/icons/raid-colossus-ira-omega.png',
+        title: '自发核心多人本（M3 方阵 3.0 / 六龙 HL / 机神）',
+        reward: '自发红箱 + 青箱核心武器/耳饰',
+        reset: '每天 04:00（北京时间）',
+        text: '每天把最缺属性的 M3 / 六龙自发次数打掉，不需要单杀！',
+        steps: [
+          { jp: 'クエスト', zh: '主页点「任务」', type: 'btn' },
+          { jp: 'マルチバトル', zh: '进「多人战」', type: 'btn' },
+          { jp: '自発リスト', zh: '切「自发列表」选 5★M3/六龙', type: 'hi' },
+          { jp: 'バトル開始', zh: '进本打一轮贡献（蹭青箱线）', type: 'btn' },
+          { jp: '救援依頼', zh: '右下角勾「みんな」发野救援', type: 'reward' }
+        ],
+        tip: '萌新打不死 Boss 完全没关系！只要自发进本打一下就点右下角「救援依頼 → 全员（みんな）」放出去，大佬会秒掉，你稳拿自发箱！'
+      },
+      {
+        id: 'd_arc',
+        menu: 'quest',
+        icon: 'assets/summons/2040243000.jpg',
+        title: '清沙盒（Sandbox）自然 AAP，顺推月替任务',
+        reward: '贤者素材 · 新世界武 · EX词条武器',
+        reset: 'AAP 自然回复（上限 100）',
+        text: '别让 AAP 溢在 100，每天顺手开 FA 挂 3～5 轮。',
+        steps: [
+          { jp: 'クエスト', zh: '主页点「任务」', type: 'btn' },
+          { jp: 'アーカルムの転世', zh: '点「转世」Banner', type: 'btn' },
+          { jp: 'サンドボックス', zh: '进「沙盒 (Sandbox)」', type: 'hi' },
+          { jp: '導本設定', zh: '上方装好回血/加伤指南书', type: 'btn' },
+          { jp: 'Full Auto 挂机', zh: '选本月月替区刷掉 AAP', type: 'reward' }
+        ],
+        tip: '沙盒里用的是「Extra 13 格编队」（可以多塞 3 把武器），别忘了进本前在编成页切到 Extra 盘并把 3 本「導本」装满！'
+      },
+      {
+        id: 'd_shop',
+        menu: 'shop',
+        icon: 'assets/weapons_framed/1040007200.jpg',
+        title: '商店每日限购半红（体力药）& 粉豆（BP）',
+        reward: '每日低价半红 ×2 / 粉豆 ×5',
+        reset: '每天 04:00（北京时间）',
+        text: '用日常岛主/方阵溢出的普通材料换体力药，长期越换越多。',
+        steps: [
+          { jp: 'マイページ', zh: '游戏主页', type: 'home' },
+          { jp: 'ショップ', zh: '点「商店 (Shop)」', type: 'hi' },
+          { jp: 'トレジャー交換', zh: '点「素材交换」', type: 'btn' },
+          { jp: 'アイテム・装備 → 回復', zh: '切「恢复道具」栏', type: 'btn' },
+          { jp: '半汁 / 種 交換', zh: '换完每日限购半红与粉豆', type: 'reward' }
+        ],
+        tip: '顺手把「カジノ（赌场）」里每日限量的半红/豆子也换了（先打几把扑克/宾果攒一点筹码就够换很久）。'
+      },
+      {
+        id: 'd_event',
+        menu: 'event',
+        icon: 'assets/icons/raid-odious-knowledge.png',
+        title: '当期活动每日任务（5 次多人救援领 50 宝晶石）',
+        reward: '每天 50 宝晶石 + 活动抽箱券',
+        reset: '每天 04:00（北京时间）',
+        text: '剧情活动 / 四象 / 神灭战 / 古战场期间，5 次救援不到 1 分钟。',
+        steps: [
+          { jp: 'マイページ', zh: '游戏主页', type: 'home' },
+          { jp: 'イベントバナー', zh: '点中部「当期活动横幅」', type: 'hi' },
+          { jp: 'マルチ救援一覧', zh: '进活动多人救援蹭 5 次', type: 'btn' },
+          { jp: 'ミッション', zh: '点活动页内「任务」图标', type: 'btn' },
+          { jp: '一括受取', zh: '领每日 50 宝晶石', type: 'reward' }
+        ],
+        tip: '活动救援本通常血很少，进本平 A 一下或按 1 个伤害技能就算参与，满 5 次立刻回活动主页点任务角标领石头！'
+      }
     ],
     weekly: [
-      { id: 'w_skyscope', icon: 'assets/summons/2040425000.jpg', text: '完成 Skyscope（天空准镜）每周 15 个常规任务（拿 100 宝晶石与素材）' },
-      { id: 'w_pendant', icon: 'assets/weapons_framed/1040007200.jpg', text: '刷满每周荣誉/武勋之辉上限（换月限素材、武器或职业之证）' },
-      { id: 'w_ubaha', icon: 'assets/icons/raid-super-ultimate-bahamut.png', text: '按需跟车或自发大巴 HL / 阿卡夏 / 超巴 HL / 极巴（攒金砖、终末与 U 武素材）' }
+      {
+        id: 'w_skyscope',
+        menu: 'mission',
+        icon: 'assets/summons/2040425000.jpg',
+        title: 'Skyscope（天空准镜）每周 15 任务（白拿 100 宝晶石）',
+        reward: '每周 100 宝晶石 + 半红/素材',
+        reset: '每周一 04:00（北京时间）',
+        text: '大部分任务打日常就会自动完成，但必须手动进去点领取！',
+        steps: [
+          { jp: 'マイページ', zh: '游戏主页', type: 'home' },
+          { jp: 'ミッション (准镜)', zh: '点主页左侧「Mission」', type: 'hi' },
+          { jp: 'ウィークリー', zh: '切到「Weekly 周常」标签', type: 'hi' },
+          { jp: '15 個達成確認', zh: '缺哪项就补打几把日常/强化', type: 'btn' },
+          { jp: '一括受取', zh: '点右上角「一键领取 100 石」', type: 'reward' }
+        ],
+        tip: '很多人打了半个月不知道这里能领石头！主页左侧那个「ミッション」点进去就是 Skyscope，红点亮了就进去点「一括受取」。'
+      },
+      {
+        id: 'w_pendant',
+        menu: 'shop',
+        icon: 'assets/weapons_framed/1040017100.jpg',
+        title: '刷满每周「武勋 / 荣誉之辉」上限并兑换',
+        reward: '职业之证 · 方阵/M2/旧召武器 · 强化素材',
+        reset: '每周一 04:00（北京时间）',
+        text: '打多人战会自动攒武勋和荣誉，满上限前记得进商店花掉。',
+        steps: [
+          { jp: 'マイページ', zh: '游戏主页', type: 'home' },
+          { jp: 'ショップ', zh: '点「商店 (Shop)」', type: 'btn' },
+          { jp: '輝き交換', zh: '点「光辉兑换」', type: 'hi' },
+          { jp: '武勲 / 栄誉タブ', zh: '切换武勋与荣誉标签', type: 'btn' },
+          { jp: '証 / 武器交換', zh: '优先换月限职业之证与缺的武器', type: 'reward' }
+        ],
+        tip: '荣誉之辉可以换解锁 C4/C5/起源职业急需的「职业之证」，每周随手打几把 6 龙/M3/HL 就能自动攒满。'
+      },
+      {
+        id: 'w_ubaha',
+        menu: 'quest',
+        icon: 'assets/icons/raid-super-ultimate-bahamut.png',
+        title: '跟车/自发大巴 HL · 阿卡夏 · 超巴 HL · 极巴',
+        reward: '绯绯金（金砖）· 终末/U武 5★ 核心素材',
+        reset: '每天可自发 1 次，按周节奏跟车',
+        text: '进多人战救援检索，不用自己组固定队也能蹭野车攒关键素材。',
+        steps: [
+          { jp: 'クエスト → マルチ', zh: '任务 → 多人战', type: 'btn' },
+          { jp: '救援検索', zh: '点上方「救援搜索」', type: 'hi' },
+          { jp: '検索条件設定', zh: '勾 6★ 大巴HL / 阿卡夏 / 超巴HL', type: 'btn' },
+          { jp: '参戦して殴る', zh: '进房打够贡献（或自发发救援）', type: 'reward' }
+        ],
+        tip: '超巴 HL 每天自发 1 次开野救援，掉金砖概率不错且几乎秒被大佬清完，非常值得顺手自发！'
+      }
     ],
     monthly: [
-      { id: 'm_sandbox', icon: 'assets/charsmall/3040168000.jpg', text: '【2026-09 新增】刷完当月「沙盒月替任务」（拿贤者 EXPOSE、石英、戒指、辉光、理念、半红）' },
-      { id: 'm_skyscope', icon: 'assets/icons/six-dragon-wilnas.png', text: '完成 Skyscope 月常轮换属性任务（M3 / 六龙 / 禁祸对应属性奖励）' },
-      { id: 'm_shop', icon: 'assets/weapons_framed/1040315100.jpg', text: '月初清空积分/武勋/骑空团/星本商店的半红、豆子、月钢、戒指与黑钢碎' }
+      {
+        id: 'm_sandbox',
+        menu: 'quest',
+        icon: 'assets/charsmall/3040168000.jpg',
+        title: '【2026-09 新版】沙盒月替任务（取代旧贤者外传！）',
+        reward: '贤者 EXPOSE · 石英 · 戒指 · 辉光 · 理念 · 半红',
+        reset: '每月 1 日 04:00（北京时间）',
+        text: '2026 年做终突贤者最省力的渠道，按当月轮换属性区刷完任务即可。',
+        steps: [
+          { jp: 'クエスト → 転世', zh: '任务 → 转世', type: 'btn' },
+          { jp: 'サンドボックス', zh: '进入「沙盒」', type: 'btn' },
+          { jp: '月替ミッション', zh: '点上方「月替任务」标签', type: 'hi' },
+          { jp: '対象エリア周回', zh: '按提示清当月轮换属性 Boss/小怪', type: 'btn' },
+          { jp: '一括受取', zh: '领贤者核心素材与大量石英', type: 'reward' }
+        ],
+        tip: '不用再等老版本的「贤者外传」了！2026-09 改版后全部整合进沙盒月替，打满一轮直接省几十小时无脑刷怪。'
+      },
+      {
+        id: 'm_skyscope',
+        menu: 'mission',
+        icon: 'assets/icons/six-dragon-wilnas.png',
+        title: 'Skyscope 月常轮换属性任务（M3 / 六龙 / 禁祸）',
+        reward: '对应属性武器/素材 · 宝晶石 · 抽券',
+        reset: '每月 1 日 04:00（北京时间）',
+        text: '和周常在同一个入口，记得切到「マンスリー（Monthly）」领奖。',
+        steps: [
+          { jp: 'マイページ', zh: '游戏主页', type: 'home' },
+          { jp: 'ミッション (准镜)', zh: '点左侧「Mission」', type: 'hi' },
+          { jp: 'マンスリー', zh: '切到「Monthly 月常」标签', type: 'hi' },
+          { jp: '対象マルチ周回', zh: '打本月轮换属性的 M3/六龙/禁祸', type: 'btn' },
+          { jp: '一括受取', zh: '一键领齐整月奖励', type: 'reward' }
+        ],
+        tip: '刷每日自发 M3/六龙时，优先挑「本月 Skyscope 轮换属性」打，一份体力同时吃自发箱 + 月常奖励！'
+      },
+      {
+        id: 'm_shop',
+        menu: 'shop',
+        icon: 'assets/weapons_framed/1040315100.jpg',
+        title: '月初商店必清清单（赌场 / 转世点 / 荣誉 / 月钢）',
+        reward: '月限半红/豆 · 玉髓/黑钢碎 · 戒指 · 月钢',
+        reset: '每月 1 日 04:00（北京时间）',
+        text: '每月 1 号花 3 分钟把这 4 个商店标签扫一遍，绝不漏月限资源：',
+        steps: [
+          { jp: 'ショップ', zh: '主页点「商店」', type: 'home' },
+          { jp: 'カジノ景品', zh: '① 赌场：月钢 + 半红 + 粉豆', type: 'hi' },
+          { jp: 'アーカルム交換', zh: '② 转世点：换玉髓/黑钢碎/转世票', type: 'hi' },
+          { jp: 'トレジャー交換', zh: '③ 素材交换：月限至极/霸业戒指', type: 'btn' },
+          { jp: '栄誉 / 騎空団', zh: '④ 荣誉与团商店补清月限素材', type: 'reward' }
+        ],
+        tip: '【警告】商店里的「ムーン交換（金月商店）」千万别手滑拿金月去换半红或普通道具！金月只留给 150 金月石油武或极特殊需求。'
+      }
     ]
   },
 
