@@ -1,4 +1,4 @@
-/* ===== 2026 新手进阶提升指引 & 攻略站覆盖审计 UI 控制器 ===== */
+/* ===== 2026 新手进阶提升指引 & 攻略站覆盖审计 UI 控制器（v2：带游戏内图标与可视化图示） ===== */
 (function () {
   const G = window.GUIDE_2026;
   const A = window.SITE_AUDIT_2026;
@@ -20,7 +20,7 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (e) {}
   }
 
-  /* ---------- 主导航切换：Boss 配队查询 / 2026 新手进阶指引 / 攻略覆盖审计 ---------- */
+  /* ---------- 主导航切换 ---------- */
   function switchMainTab(tab) {
     const valid = ['raids', 'guide', 'audit'].includes(tab) ? tab : 'raids';
     $$('[data-main-tab]').forEach(btn => {
@@ -50,6 +50,210 @@
   }
   window.GBF_SWITCH_TAB = switchMainTab;
 
+  /* ---------- 游戏内可视化图示生成器 ---------- */
+  function diagramHTML(type) {
+    if (type === 'weapon_grid') {
+      const sub9 = [
+        { img: 'assets/weapons_framed/1040317400.jpg', tag: 'M3星醒①' },
+        { img: 'assets/weapons_framed/1040317400.jpg', tag: 'M3星醒②' },
+        { img: 'assets/weapons_framed/1040317400.jpg', tag: 'M3星醒③' },
+        { img: 'assets/weapons_framed/1040026100.jpg', tag: 'M3副武①' },
+        { img: 'assets/weapons_framed/1040026100.jpg', tag: 'M3副武②' },
+        { img: 'assets/weapons_framed/1040423100.jpg', tag: 'M3法杖①' },
+        { img: 'assets/weapons_framed/1040423100.jpg', tag: 'M3法杖②' },
+        { img: 'assets/weapons_framed/1040017100.jpg', tag: '方阵终末' },
+        { img: 'assets/weapons_framed/1040106700.jpg', tag: '巴武/插件' }
+      ];
+      const extra3 = [
+        { img: 'assets/weapons_framed/1040011900.jpg', tag: 'U武 5★' },
+        { img: 'assets/weapons_framed/1040815000.jpg', tag: '世界琴' },
+        { img: 'assets/weapons_framed/1040311900.jpg', tag: '真化龙武' }
+      ];
+      return `
+        <div class="g26-diag">
+          <div class="g26-diag-title">图示：现代方阵 3.0 标配「10 格常规 + 3 格 Extra」结构示意（火属 3-2-2 范例）</div>
+          <div class="g26-wgrid-board">
+            <div class="g26-wmh">
+              <span class="g26-wtag mh">主手</span>
+              <img src="assets/weapons_framed/1040909300.jpg" alt="主手武器" loading="lazy">
+              <small>按职业选奥义强的主手</small>
+            </div>
+            <div class="g26-w9">
+              ${sub9.map(w => `<div class="g26-wcell"><img src="${w.img}" alt="${esc(w.tag)}" loading="lazy"><span>${esc(w.tag)}</span></div>`).join('')}
+            </div>
+            <div class="g26-wex">
+              <div class="g26-wex-head">Extra 3 格（高难/沙盒）</div>
+              <div class="g26-wex-col">
+                ${extra3.map(w => `<div class="g26-wcell is-ex"><img src="${w.img}" alt="${esc(w.tag)}" loading="lazy"><span>${esc(w.tag)}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="g26-conflict-row">
+            <div class="g26-conflict-item">
+              <img src="assets/weapons_framed/1040017100.jpg" alt="终末">
+              <span class="g26-vs">≠</span>
+              <img src="assets/weapons_framed/1040011900.jpg" alt="U武">
+              <span><b>2 技防撞红线</b>：终末 2 技与 U 武 2 技不可装同种上限插件！</span>
+            </div>
+            <div class="g26-conflict-item">
+              <img src="assets/weapons_framed/1040311900.jpg" alt="龙武">
+              <span class="g26-vs">×</span>
+              <img src="assets/weapons_framed/1040017100.jpg" alt="终末">
+              <span><b>真化前禁同盘</b>：龙武须打完天元「真化」后才能与终末同盘！</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (type === 'char_lb') {
+      const lbs = [
+        { img: 'assets/lb/29639221.jpg', name: '奥义上限', tip: '优先点满' },
+        { img: 'assets/lb/3c3a3377.jpg', name: 'TA 三连率', tip: '平A核心' },
+        { img: 'assets/lb/55cfe4dd.jpg', name: '暴击率', tip: '稳定增伤' },
+        { img: 'assets/lb/28428b39.jpg', name: '属性攻击', tip: '独立乘区' },
+        { img: 'assets/lb/e23a8562.jpg', name: '生命 HP', tip: '高难防暴毙' },
+        { img: 'assets/icons/six-dragon-wilnas.png', name: '六龙耳饰', tip: '洗与伤/浑身', boss: true }
+      ];
+      return `
+        <div class="g26-diag">
+          <div class="g26-diag-title">图示：角色 LB 核心图标 & 六龙耳饰 / 圣遗物养成检查项</div>
+          <div class="g26-icon-strip">
+            ${lbs.map(x => `<div class="g26-ico-chip">
+              <img class="${x.boss ? 'is-boss' : 'is-lb'}" src="${x.img}" alt="${esc(x.name)}" loading="lazy">
+              <div><b>${esc(x.name)}</b><small>${esc(x.tip)}</small></div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    if (type === 'job_tree') {
+      const tiers = [
+        {
+          tier: '① 入门 C4 / EX2',
+          jobs: [
+            { img: 'assets/mc/jobs/450301.webp', ico: 'assets/jobs/Icon_job_450301.png', name: '遗物破坏者', sub: '1键满奥义' },
+            { img: 'assets/mc/jobs/220301.webp', ico: 'assets/jobs/Icon_job_220301.png', name: '剑豪', sub: '奥义轴核心' },
+            { img: 'assets/mc/jobs/410301.webp', ico: 'assets/jobs/Icon_job_410301.png', name: '伐木工', sub: '稳健 FA' }
+          ]
+        },
+        {
+          tier: '② 进阶 C5 强职',
+          jobs: [
+            { img: 'assets/mc/jobs/170401.webp', ico: 'assets/jobs/Icon_job_170401.png', name: '夜魔杀手', sub: '2026强推' },
+            { img: 'assets/mc/jobs/130401.webp', ico: 'assets/jobs/Icon_job_130401.png', name: '魔导潜士', sub: '万金油输出' },
+            { img: 'assets/mc/jobs/110401.webp', ico: 'assets/jobs/Icon_job_110401.png', name: '圣骑士', sub: '高难盾职' },
+            { img: 'assets/mc/jobs/150401.webp', ico: 'assets/jobs/Icon_job_150401.png', name: '阴阳师', sub: '解试炼强职' }
+          ]
+        },
+        {
+          tier: '③ 2026 起源职业',
+          jobs: [
+            { img: 'assets/mc/jobs/100501.webp', ico: 'assets/jobs/Icon_job_100501.png', name: '起源斗士', sub: '天元/极法主力' },
+            { img: 'assets/mc/jobs/130501.webp', ico: 'assets/jobs/Icon_job_130501.png', name: '起源巫师', sub: '2026-07 新增' },
+            { img: 'assets/mc/jobs/190501.webp', ico: 'assets/jobs/Icon_job_190501.png', name: '起源枪兵', sub: '顶阶进化职' }
+          ]
+        }
+      ];
+      return `
+        <div class="g26-diag">
+          <div class="g26-diag-title">图示：主角姬塔职业练级路线（C4/EX2 → C5 → 2026 起源职业）</div>
+          <div class="g26-job-flow">
+            ${tiers.map(t => `<div class="g26-job-tier">
+              <div class="g26-job-tier-hd">${esc(t.tier)}</div>
+              <div class="g26-job-cards">
+                ${t.jobs.map(j => `<div class="g26-job-mini">
+                  <div class="g26-job-art"><img src="${j.img}" alt="${esc(j.name)}" loading="lazy"><img class="g26-job-emblem" src="${j.ico}" alt="" loading="lazy"></div>
+                  <b>${esc(j.name)}</b><small>${esc(j.sub)}</small>
+                </div>`).join('')}
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    if (type === 'summon_grid') {
+      const subs = [
+        { img: 'assets/summons/2040408000.jpg', name: '巴布', sub: '驱散穿甲神召' },
+        { img: 'assets/summons/2040425000.jpg', name: '000', sub: '解试炼/充能' },
+        { img: 'assets/summons/2040433000.jpg', name: '时龙', sub: '多段/回转' },
+        { img: 'assets/summons/2040244000.jpg', name: '太阳', sub: '塔罗再动/与伤' }
+      ];
+      const auras = [
+        { img: 'assets/summons/2040306000.jpg', name: '天司召', sub: '突破伤害上限' },
+        { img: 'assets/summons/2040347000.jpg', name: '贝利亚/六龙', sub: '固定+3万与伤' }
+      ];
+      return `
+        <div class="g26-diag">
+          <div class="g26-diag-title">图示：召唤石「1 主 + 1 友 + 4 副召 + 2 副加护槽」黄金摆法</div>
+          <div class="g26-sum-board">
+            <div class="g26-sum-grp">
+              <div class="g26-sum-hd">主召 & 友召（决定乘区）</div>
+              <div class="g26-sum-row">
+                <div class="g26-scell main"><img src="assets/summons/2040034000.jpg" alt="方阵主召" loading="lazy"><b>主召：方阵250</b><small>放大3.0盘</small></div>
+                <div class="g26-scell"><img src="assets/summons/2040056000.jpg" alt="路西菲尔" loading="lazy"><b>友召：方阵/路</b><small>视副本切换</small></div>
+              </div>
+            </div>
+            <div class="g26-sum-grp">
+              <div class="g26-sum-hd">4 格主动副召（战斗可按）</div>
+              <div class="g26-sum-row">
+                ${subs.map(s => `<div class="g26-scell"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></div>`).join('')}
+              </div>
+            </div>
+            <div class="g26-sum-grp is-aura">
+              <div class="g26-sum-hd">2 格副加护专属槽（被动生效）</div>
+              <div class="g26-sum-row">
+                ${auras.map(s => `<div class="g26-scell aura"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (type === 'eternal_evoker') {
+      const picks = [
+        { img: 'assets/charsmall/3040039000.jpg', name: '十姐 (艾瑟尔)', tag: '免费十天首选', sub: '后排常驻掉宝' },
+        { img: 'assets/charsmall/3040037000.jpg', name: '八爷 (奥克托)', tag: '免费/150推荐', sub: '土奥义核心' },
+        { img: 'assets/charsmall/3040168000.jpg', name: '月亮妈 (贤者)', tag: '免费贤者必选', sub: '水队绝对人权' },
+        { img: 'assets/charsmall/3040164000.jpg', name: '凯姆 (土贤者)', tag: '高优先贤者', sub: '强力后排/终突' },
+        { img: 'assets/charsmall/3040166000.jpg', name: '风老头 (贤者)', tag: '高优先贤者', sub: '风奥义/减伤' },
+        { img: 'assets/charsmall/3040034000.jpg', name: '五妹 (1505)', tag: '光高难超限', sub: '有荷鲁斯再冲' },
+        { img: 'assets/charsmall/3040035000.jpg', name: '暗六 (1506)', tag: '暗泛用超限', sub: '短长轴通吃' }
+      ];
+      return `
+        <div class="g26-diag">
+          <div class="g26-diag-title">图示：2026 十天众 & 十贤者推荐优先级速览</div>
+          <div class="g26-pick-row">
+            ${picks.map(p => `<div class="g26-pick-card">
+              <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+              <span class="g26-pick-tag">${esc(p.tag)}</span>
+              <b>${esc(p.name)}</b>
+              <small>${esc(p.sub)}</small>
+            </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    if (type === 'traps_strip') {
+      const items = [
+        { img: 'assets/weapons_framed/1040814500.jpg', name: '哈莫尼亚等 LM', sub: '黑钢只喂顶级 LM' },
+        { img: 'assets/summons/2040408000.jpg', name: '巴布 / 不可井神召', sub: '金刚晶优先给不可井' },
+        { img: 'assets/summons/2040347000.jpg', name: '贝利亚 / 天司 / 六龙', sub: '千万别手滑拆解' },
+        { img: 'assets/weapons_framed/1040315100.jpg', name: '150 金月石油武', sub: '萌新切勿急着换' }
+      ];
+      return `
+        <div class="g26-diag">
+          <div class="g26-diag-title">图示：这些顶级资源务必锁好，切忌萌新期乱花/误拆</div>
+          <div class="g26-icon-strip">
+            ${items.map(x => `<div class="g26-ico-chip">
+              <img class="is-sq" src="${x.img}" alt="${esc(x.name)}" loading="lazy">
+              <div><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+    }
+    return '';
+  }
+
   /* ---------- 2026 新手指引渲染 ---------- */
   function stageProgress(st) {
     const total = st.checklist.length;
@@ -67,11 +271,29 @@
     const stageBtns = G.stages.map(s => {
       const p = stageProgress(s);
       return `<button type="button" class="g26-stage-card ${s.id === st.id ? 'active' : ''}" data-g26-stage="${esc(s.id)}">
-        <div class="g26-stage-top"><span class="g26-stage-badge">${esc(s.badge)}</span><span class="g26-stage-rank">${esc(s.rank)}</span></div>
-        <div class="g26-stage-title">${esc(s.title)}</div>
+        <div class="g26-stage-top">
+          <span class="g26-stage-badge">${esc(s.badge)}</span>
+          <span class="g26-stage-rank">${esc(s.rank)}</span>
+        </div>
+        <div class="g26-stage-mid">
+          ${s.icon ? `<img class="g26-stage-ico" src="${esc(s.icon)}" alt="" loading="lazy">` : ''}
+          <div class="g26-stage-title">${esc(s.title)}</div>
+        </div>
         <div class="g26-stage-prog"><div class="g26-bar"><i style="width:${p.pct}%"></i></div><span>${p.done}/${p.total}</span></div>
       </button>`;
     }).join('');
+
+    const showcaseHTML = (st.showcase && st.showcase.length) ? `
+      <div class="g26-showcase">
+        <div class="g26-diag-title">${esc(st.showcaseTitle || '本阶段核心图标速览')}</div>
+        <div class="g26-showcase-row">
+          ${st.showcase.map(it => `<div class="g26-sc-item kind-${esc(it.kind || 'weapon')}">
+            <img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">
+            <b>${esc(it.name)}</b>
+            <small>${esc(it.sub)}</small>
+          </div>`).join('')}
+        </div>
+      </div>` : '';
 
     const focusList = st.focusNow.map((f, idx) => `<li><span class="g26-num">${idx + 1}</span><span>${esc(f)}</span></li>`).join('');
 
@@ -105,6 +327,8 @@
           <button type="button" class="g26-jump-btn" data-g26-jump="${esc(st.jumpQuery)}">${esc(st.jumpLabel)} →</button>
         </div>
 
+        ${showcaseHTML}
+
         <div class="g26-focus-box">
           <div class="g26-box-title">你现在最该先做的 ${st.focusNow.length} 件事</div>
           <ul class="g26-focus-list">${focusList}</ul>
@@ -120,13 +344,14 @@
   }
 
   function renderSystemsPane() {
-    return `<div class="g26-sys-grid">${G.systems.map(sys => `
+    return `<div class="g26-sys-stack">${G.systems.map(sys => `
       <article class="g26-sys-card">
         <div class="g26-sys-head">
           <h3>${esc(sys.title)}</h3>
           <span class="g26-sys-badge">${esc(sys.badge)}</span>
         </div>
         <p class="g26-sys-sum">${esc(sys.summary)}</p>
+        ${sys.diagramType ? diagramHTML(sys.diagramType) : ''}
         <ul class="g26-sys-list">${sys.points.map(p => `<li>${p}</li>`).join('')}</ul>
       </article>
     `).join('')}</div>`;
@@ -136,14 +361,22 @@
     const c = G.combat;
     const teamCards = c.teamFormula.map(x => `
       <div class="g26-role-card">
+        <div class="g26-role-visual">
+          <span class="g26-role-slot">${esc(x.slot || '')}</span>
+          ${x.img ? `<img class="${x.isPortrait ? 'is-port' : 'is-sq'}" src="${esc(x.img)}" alt="${esc(x.role)}" loading="lazy">` : ''}
+        </div>
         <div class="g26-role-name">${esc(x.role)}</div>
+        ${x.example ? `<div class="g26-role-ex">${esc(x.example)}</div>` : ''}
         <div class="g26-role-desc">${esc(x.desc)}</div>
       </div>
     `).join('');
 
     const vCards = c.v1v2.map(v => `
       <div class="g26-v-card">
-        <h4>${esc(v.mode)}</h4>
+        <div class="g26-v-head">
+          ${v.icon ? `<img class="g26-v-ico" src="${esc(v.icon)}" alt="" loading="lazy">` : ''}
+          <h4>${esc(v.mode)}</h4>
+        </div>
         <ul>${v.rules.map(r => `<li>${r}</li>`).join('')}</ul>
       </div>
     `).join('');
@@ -151,6 +384,7 @@
     const ladder = c.bossLadder.map(b => `
       <div class="g26-ladder-row">
         <span class="g26-ladder-step">${esc(b.step)}</span>
+        ${b.icon ? `<img class="g26-ladder-ico" src="${esc(b.icon)}" alt="${esc(b.name)}" loading="lazy">` : ''}
         <div class="g26-ladder-main">
           <div class="g26-ladder-top"><b>${esc(b.name)}</b><span class="g26-ladder-goal">目标：${esc(b.goal)}</span></div>
           <div class="g26-ladder-tip">${esc(b.tip)}</div>
@@ -160,9 +394,38 @@
     `).join('');
 
     const hx = c.hexaCase;
+    const hxVisual = `
+      <div class="g26-diag g26-hexa-diag">
+        <div class="g26-diag-title">图示：光虚诈起源天元 · 实战阵容与核心召唤</div>
+        <div class="g26-hexa-row">
+          <div class="g26-hexa-group">
+            <span class="g26-hexa-lbl">Boss</span>
+            <div class="g26-hexa-boss"><img src="${esc(hx.bossIcon)}" alt="天元" loading="lazy"><b>天元六色之理</b><small>9★ 6人协作V2</small></div>
+          </div>
+          <div class="g26-hexa-group">
+            <span class="g26-hexa-lbl">前排 4 人（4C 永动核心）</span>
+            <div class="g26-hexa-cards">
+              ${(hx.teamIcons || []).map(m => `<div class="g26-hexa-unit">
+                <div class="g26-hexa-img ${m.isPortrait ? 'is-port' : ''}"><img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy"></div>
+                <b>${esc(m.name)}</b><small>${esc(m.sub)}</small>
+              </div>`).join('')}
+            </div>
+          </div>
+          <div class="g26-hexa-group">
+            <span class="g26-hexa-lbl">关键召唤石</span>
+            <div class="g26-hexa-cards">
+              ${(hx.summonIcons || []).map(m => `<div class="g26-hexa-unit">
+                <div class="g26-hexa-img"><img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy"></div>
+                <b>${esc(m.name)}</b><small>${esc(m.sub)}</small>
+              </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+
     return `
       <div class="g26-panel">
-        <div class="g26-box-title">一、不会配队？记住这套「4+2 通用编队公式」</div>
+        <div class="g26-box-title">一、不会配队？记住这套「4+2 通用编队站位图示」</div>
         <div class="g26-role-grid">${teamCards}</div>
       </div>
 
@@ -172,7 +435,7 @@
       </div>
 
       <div class="g26-panel">
-        <div class="g26-box-title">三、该先打哪个 Boss？2026 副本开荒阶梯</div>
+        <div class="g26-box-title">三、该先打哪个 Boss？2026 副本开荒阶梯（带游戏内 Boss 图标）</div>
         <div class="g26-ladder">${ladder}</div>
       </div>
 
@@ -184,6 +447,7 @@
           </div>
           <a class="g26-jump-btn" href="${esc(hx.url)}" target="_blank" rel="noopener">查看 NGA 原帖 →</a>
         </div>
+        ${hxVisual}
         <p class="g26-sys-sum">${esc(hx.summary)}</p>
         <ul class="g26-sys-list">${hx.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       </div>
@@ -202,6 +466,7 @@
             const on = !!checks[it.id];
             return `<label class="g26-chk-item ${on ? 'is-done' : ''}">
               <input type="checkbox" data-g26-chk="${esc(it.id)}" ${on ? 'checked' : ''}>
+              ${it.icon ? `<img class="g26-rt-ico" src="${esc(it.icon)}" alt="" loading="lazy">` : ''}
               <span class="g26-chk-txt">${esc(it.text)}</span>
             </label>`;
           }).join('')}
@@ -243,7 +508,7 @@
     if (!root) return;
     const subTabs = [
       { id: 'roadmap', label: '① 定位 & 四阶段路线' },
-      { id: 'systems', label: '② 系统不会用？速通手册' },
+      { id: 'systems', label: '② 系统不会用？图文速通' },
       { id: 'combat', label: '③ 配队 & 打Boss实战' },
       { id: 'routines', label: '④ 每日/周/月日课' },
       { id: 'resources', label: '⑤ 2026 NGA/Wiki/视频库' }
@@ -258,7 +523,7 @@
     root.innerHTML = `
       <div class="g26-wrap">
         <div class="g26-hero">
-          <div class="g26-hero-badge">2026 最新版 · NGA 精华 + GBF Wiki + B站/YouTube 整合</div>
+          <div class="g26-hero-badge">2026 最新图文版 · 游戏内真实图标 + NGA 精华 + GBF Wiki + 视频整合</div>
           <h2>2026 碧蓝幻想新手进阶提升指引</h2>
           <p>${esc(G.intro)}</p>
         </div>
@@ -364,7 +629,6 @@
     }
   });
 
-  // 根据 URL hash 初始化标签（#guide / #audit）
   const initHash = (location.hash || '').replace(/^#/, '');
   if (initHash === 'guide' || initHash === 'audit') {
     switchMainTab(initHash);
