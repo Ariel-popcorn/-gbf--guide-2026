@@ -1,4 +1,33 @@
 /* 本地字体（Google Fonts OFL 授权，已下载到 assets/fonts/）：Cinzel Decorative（英文艺术字）+ ZCOOL XiaoWei（中文艺术字） */
+/* 正文字体桥接（匹配 Antigravity 界面字体：Google Sans Flex × 更纱黑体 Sarasa UI SC） */
+@font-face {
+  font-family: 'AgSarasaUI';
+  src: local('Sarasa-UI-SC-Light'), local('Sarasa UI SC Light'), local('更纱黑体 UI SC Light'), local('Sarasa-UI-SC-Regular'), local('Sarasa UI SC'), local('更纱黑体 UI SC');
+  font-weight: 100 299;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AgSarasaUI';
+  src: local('Sarasa-UI-SC-Regular'), local('Sarasa UI SC'), local('更纱黑体 UI SC');
+  font-weight: 300 499;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AgSarasaUI';
+  src: local('Sarasa-UI-SC-SemiBold'), local('Sarasa UI SC SemiBold'), local('更纱黑体 UI SC SemiBold'), local('Sarasa-UI-SC-Bold'), local('Sarasa UI SC Bold'), local('更纱黑体 UI SC Bold');
+  font-weight: 500 639;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AgSarasaUI';
+  src: local('Sarasa-UI-SC-Bold'), local('Sarasa UI SC Bold'), local('更纱黑体 UI SC Bold');
+  font-weight: 640 900;
+  font-style: normal;
+  font-display: swap;
+}
 /* latin-ext */
 @font-face {
   font-family: 'Cinzel Decorative';
