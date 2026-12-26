@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>碧蓝幻想 Boss 配队 · 武器盘查询 & 2026 新手进阶指引</title>
+<link rel="stylesheet" href="fonts.css?v=20261226a">
+<link rel="stylesheet" href="style.css?v=20261226a">
+</head>
+<body>
+
+<!-- 顶部条：仿灰机wiki黑色logo条 -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-wiki">灰机</span><span class="brand-wiki-en">wiki</span><span class="brand-sep">/</span><span class="brand-proj">碧蓝幻想配队查询</span></div>
+    <div class="topbar-right">
+      <span class="topbar-stat" id="topStat">加载中…</span>
+    </div>
+  </div>
+</div>
+
+<!-- 大标题艺术字区 -->
+<header class="hero">
+  <div class="hero-title">GRANBLUE <span class="hero-title-accent">FANTASY</span></div>
+  <div class="hero-sub">Boss 副本配队 · 武器盘查询台 · 2026 新手进阶指引</div>
+  <div class="hero-note">配队数据整合自 GBF Guide、Kamigame、gbf.wiki、GameRanbu 等公开攻略 · 中文对照与图标来自灰机 wiki · 2026 提升指引整合自 NGA 精华 / GBF Wiki / B站与 YouTube</div>
+</header>
+
+<!-- 顶部主板块切换栏 -->
+<nav class="main-nav" role="tablist" aria-label="主板块导航">
+  <button type="button" class="main-nav-btn active" role="tab" aria-selected="true" data-main-tab="raids">Boss 配队 · 武器盘查询</button>
+  <button type="button" class="main-nav-btn is-new" role="tab" aria-selected="false" data-main-tab="guide">2026 新手进阶提升指引 <span class="nav-pill">2026</span></button>
+  <button type="button" class="main-nav-btn" role="tab" aria-selected="false" data-main-tab="audit">攻略站覆盖审计报告</button>
+</nav>
+
+<div class="layout" id="raidLayout">
+  <!-- 左侧筛选栏 -->
+  <aside class="sidebar">
+    <div class="side-box">
+      <div class="side-title">筛选 · 检索</div>
+      <label class="side-label">搜索 Boss / 角色 / 武器</label>
+      <input type="text" id="searchBox" class="search-input" placeholder="输入关键词…" autocomplete="off">
+      <label class="side-label">属性</label>
+      <div class="chip-group" id="elementFilter">
+        <button class="chip active" data-el="all">全部</button>
+        <button class="chip el-fire" data-el="fire">火</button>
+        <button class="chip el-water" data-el="water">水</button>
+        <button class="chip el-earth" data-el="earth">土</button>
+        <button class="chip el-wind" data-el="wind">风</button>
+        <button class="chip el-light" data-el="light">光</button>
+        <button class="chip el-dark" data-el="dark">暗</button>
+      </div>
+      <label class="side-label">数据来源</label>
+      <div class="chip-group" id="sourceFilter">
+        <button class="chip active" data-src="all">全部</button>
+        <button class="chip" data-src="gbfguide">GBF Guide</button>
+        <button class="chip" data-src="kamigame">Kamigame</button>
+        <button class="chip" data-src="gbf.wiki">gbf.wiki</button>
+        <button class="chip" data-src="gameranbu.jp">GameRanbu</button>
+        <button class="chip" data-src="other">其他日站</button>
+      </div>
+      <label class="side-label">配队风格</label>
+      <div class="chip-group" id="styleFilter">
+        <button class="chip active" data-style="all">全部</button>
+        <button class="chip" data-style="magna">方阵</button>
+        <button class="chip" data-style="primal">神石</button>
+      </div>
+      <label class="side-label">排序</label>
+      <select id="sortSel" class="select-input">
+        <option value="quality">质量优先</option>
+        <option value="boss">按 Boss 名称</option>
+        <option value="alts">替代方案数量</option>
+        <option value="source">按来源</option>
+      </select>
+    </div>
+    <div class="side-box side-tip">
+      <div class="side-title">使用说明</div>
+      <p>① 点击 Boss 卡片展开配队；同一 Boss 的多套配队为<b>同级标签</b>（按「主角职业 · 核心角色 / 主手武器」命名），点击即可切换</p>
+      <p>② 用 <b>对比</b> 勾选多套方案并排查看（对比面板内含角色立绘、武器/召唤图标，同样可悬浮看替换、点击看详情）</p>
+      <p>③ 悬浮角色/武器/召唤石查看<b>原站明确的替换建议与理由</b>（悬浮替代武器同时显示获得方式）</p>
+      <p>④ 点击角色弹出<b>加点建议 / 遗物 / 提示</b>；右上角并列显示 <b>gbf.wiki 评分表</b> 与 <b>gamewith 角色页</b> 两个来源的评分</p>
+      <p>⑤ 点击主角卡看职业、技能与<b>推荐加点（大师等级）</b>；主角立绘按当前配队职业显示姬塔官方立绘；配队标签右上角与标题带 <b>方 / 神</b> 徽章（方阵／神石，悬浮可看全称）；点击武器看技能与<b>获得方式</b>（武器图标为官方带框图，含稀有度框/徽章/属性标）；点来源链接可<b>追溯原文</b></p>
+      <p>⑥ <b>通用替换指南</b>汇总跨配置替换规则</p>
+      <p>⑦ 日文 / 英文内容以<b>中文机翻</b>显示，点击「<b>原文</b>」可展开原站原文</p>
+      <div style="margin-top:10px"><button id="openGuide" class="btn-compare" style="width:100%">通用替换指南</button></div>
+      <div style="margin-top:6px"><button id="openNames" class="btn-compare" style="width:100%">名词对照表</button></div>
+      <div style="margin-top:6px"><button type="button" class="btn-compare on" style="width:100%" data-main-tab="guide">打开 2026 新手进阶指引 →</button></div>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="content">
+    <div class="notice-box">
+      <div class="notice-title">数据说明</div>
+      <p>配队数据整合自 GBF Guide（英）与 Kamigame（日）；角色评价、强项、相性、LB 加点建议与技能提示来自 <b>gamewith</b> 角色页；职业图标与技能来自 gbf.wiki 职业页；中文名与图标来自灰机 wiki。配队为攻略作者推荐，<b>非唯一解</b>。</p>
+      <p style="margin-top:6px"><b>资料红线：</b>所有指导（加点 / 提示 / 替换）严格取自所给网站实际内容，源站没有的（逐角色遗物词条、推荐 EX 技能、召唤石替换）不编造、不推断，弹窗内如实说明。</p>
+      <p style="margin-top:6px">LB 加点：gamewith 角色页有「オススメの振り方」网格才显示；没有该画面的角色（或 gamewith 未收录）显示“暂未发布”，不生成空网格。替代方案：<b>悬浮提示与武器弹窗只展示「原站明确」的替代</b>（带图标与理由，原站未列出时如实提示不推断）。</p>
+      <p style="margin-top:6px"><b>角色评分：</b>角色弹窗右上角并列显示两个来源——① <b>gbf.wiki</b>《Character Tier List/Gamewith/Ratings》评分表（按 gbf.wiki 角色页名 + 角色 ID 匹配）；② <b>gamewith</b> 角色页「評価点」。两枚徽章按来源配色区分（蓝＝gbf.wiki 表，绿＝gamewith 角色页），缺任一评分时如实标注「无评分」。<b>武器图标</b>统一加稀有度边框（SSR 金框 / SR 银蓝框，稀有度取自 gbf.wiki Cargo）。<b>主角：</b>立绘按当前配队职业显示姬塔（Djeeta）对应的官方职业立绘（灰机 wiki 角色页 <code>Profile_{职业ID}_1</code>，27 个职业齐全），无该职业立绘时回退默认姬塔；角色立绘缺图的已按灰机 wiki 补齐。主角没有角色 LB 加点，游戏内对应职业「マスターレベル」，推荐内容取自 gamewith《マスターレベルおすすめ優先度》。</p>
+      <p style="margin-top:6px"><b>Boss 形态区分：</b>同一 Boss 的不同形态按游戏内副本分别建条目、不混用配队，名称按灰机wiki官方名与来源站核对。路西法系 3 形态：<b>暗黑被提（NORMAL，ダーク・ラプチャー）</b>、<b>暗黑被提(HARD)（ダーク・ラプチャー(HARD)）</b>、<b>暗黑被提 零（ダーク・ラプチャー・ゼロ）</b>；巴哈姆特系 5 形态：<b>原初巴哈姆特（NORMAL，邂逅、黒銀の翼）</b>、<b>原初巴哈姆特（HL，邂逅、黒銀の翼HL）</b>、<b>究极巴哈姆特（NORMAL，神撃、究極の竜）</b>、<b>究极巴哈姆特（HL，神撃、究極の竜HL）</b>、<b>神击·苍蓝究极之龙（神撃せし蒼き究極の竜）</b>。配队只归入对应形态；所给攻略站均无该形态配队页时卡片置灰、不可展开并标「暂无攻略」，保留来源链接、搜索仍可搜到，不推断配队。<b>角色形态属性：</b>同名不同形态（限定／万圣／泳装等）按 gbf.wiki 角色 ID 单独建档、各自取官方属性与立绘，不借用基础形态；本站未收录该形态官方数据的角色卡标「未收录」，不臆造属性。</p>
+      <p style="margin-top:6px"><b>语言：</b>gamewith 评价/加点解说、gbfguide 备注与武器技能等日文/英文段落以<b>机器翻译（必应翻译）</b>显示，点击「原文」可展开原站原文；角色/职业/武器等专名仍以中文 wiki 译名为先，无 wiki 对照的技能名机翻并标「机翻」。<b>武器获得方式</b>取自 gbf.wiki 武器页 Obtain 列表（英文原站，中文为机翻，可点「原文」）。</p>
+    </div>
+
+    <div class="toolbar">
+      <span id="resultCount">—</span>
+      <div class="toolbar-right">
+        <button id="compareBtn" class="btn-compare">对比模式（0）</button>
+        <button id="clearCompare" class="btn-clear">清空对比</button>
+      </div>
+    </div>
+
+    <!-- Boss 列表 -->
+    <div id="bossList" class="boss-list"></div>
+    <div id="emptyState" class="empty" style="display:none">没有匹配的配队，试试调整筛选条件。</div>
+  </main>
+</div>
+
+<!-- 2026 新手进阶提升指引板块 -->
+<section id="guide2026Section" class="g26-section" style="display:none" aria-label="2026 新手进阶提升指引"></section>
+
+<!-- 攻略站覆盖审计报告板块 -->
+<section id="auditSection" class="g26-section" style="display:none" aria-label="攻略站覆盖审计报告"></section>
+
+<!-- 对比抽屉 -->
+<div id="comparePanel" class="compare-panel" style="display:none">
+  <div class="compare-head">
+    <span>配队对比 <small id="compareCount"></small></span>
+    <button id="closeCompare" class="btn-x">关闭</button>
+  </div>
+  <div id="compareBody" class="compare-body"></div>
+</div>
+
+<!-- 详情弹窗 -->
+<div id="modal" class="modal" style="display:none">
+  <div class="modal-mask" id="modalMask"></div>
+  <div class="modal-box">
+    <div class="modal-head"><span id="modalTitle">详情</span><button id="modalClose" class="btn-x">关闭</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="hoverTip" class="hover-tip" style="display:none"></div>
+<script src="dataset.js?v=20261226a"></script>
+<script src="image_map.js?v=20261226a"></script>
+<script src="names_cn.js?v=20261226a"></script>
+<script src="char_db.js?v=20261226a"></script>
+<script src="weapon_rarity.js?v=20261226a"></script>
+<script src="ratings.js?v=20261226a"></script>
+<script src="mastery.js?v=20261226a"></script>
+<script src="translations.js?v=20261226a"></script>
+<script src="obtain.js?v=20261226a"></script>
+<script src="obtain_extra.js?v=20261226a"></script>
+<script src="guide_2026.js?v=20261226a"></script>
+<script src="app.js?v=20261226a"></script>
+<script src="guide_2026_ui.js?v=20261226a"></script>
+</body>
+</html>
