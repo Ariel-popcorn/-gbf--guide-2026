@@ -11,10 +11,12 @@
   --text:#2b2b2b;
   --muted:#6b6b6b;
   --fire:#c0392b; --water:#2b7fc4; --earth:#9a7b2e; --wind:#2e9b6b; --light:#c9a227; --dark:#7d4a9c;
+  --body-font:'Google Sans Flex','Google Sans','AgSarasaUI','Sarasa UI SC','更纱黑体 UI SC','PingFang SC','Hiragino Sans GB',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;
+  font-family:var(--body-font);
+  -webkit-font-smoothing:antialiased;
   background:linear-gradient(180deg,#f2faf6 0%,#ffffff 320px);
   color:var(--text);font-size:14px;line-height:1.65;
 }
@@ -108,7 +110,7 @@ a:hover{color:var(--link-hover)}
 .badge.q.medium{color:#9a7b2e;border-color:#d9c98a;background:#fbf6e8}
 .badge.style{color:#555;border-color:#ccc;background:#fff}
 /* 方/神徽章（正文小字字体，符合字体红线：标题内小字/计数用正文） */
-.style-mark{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;line-height:1;border-radius:4px;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif !important;font-size:11px;font-weight:bold;vertical-align:middle;letter-spacing:0;flex:0 0 auto;cursor:help}
+.style-mark{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;line-height:1;border-radius:4px;font-family:var(--body-font) !important;font-size:11px;font-weight:bold;vertical-align:middle;letter-spacing:0;flex:0 0 auto;cursor:help}
 .style-mark.mark-magna{color:#7a5a12;background:#fbefc9;border:1px solid #d9b84a}
 .style-mark.mark-primal{color:#5b2a86;background:#efe0fb;border:1px solid #b98ada}
 .style-mark.stab-mark{position:absolute;top:-6px;right:-6px;width:18px;height:18px;box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:2}
@@ -207,7 +209,7 @@ a:hover{color:var(--link-hover)}
 .card-star{position:absolute;top:4px;right:5px;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#c0392b;color:#fff;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .card-pos{position:absolute;bottom:4px;right:5px;background:rgba(43,43,43,.75);color:#fff;font-size:10px;line-height:15px;padding:0 5px;border-radius:8px}
 .card-rarity{position:absolute;bottom:4px;left:5px;background:linear-gradient(180deg,#ffe9a8,#d9a52e);color:#5a3a0a;font-size:9px;font-weight:bold;padding:0 4px;border-radius:3px;border:1px solid #b98a2e}
-.card-unregistered{position:absolute;top:4px;left:4px;z-index:2;background:rgba(90,90,90,.82);color:#fff;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif !important;font-size:9px;line-height:1;padding:2px 4px;border-radius:3px;letter-spacing:0;cursor:help}
+.card-unregistered{position:absolute;top:4px;left:4px;z-index:2;background:rgba(90,90,90,.82);color:#fff;font-family:var(--body-font) !important;font-size:9px;line-height:1;padding:2px 4px;border-radius:3px;letter-spacing:0;cursor:help}
 .el-orb{position:absolute;top:4px;left:5px;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:2}
 .el-orb.fire{background:var(--fire)}.el-orb.water{background:var(--water)}.el-orb.earth{background:var(--earth)}.el-orb.wind{background:var(--wind)}.el-orb.light{background:#c9a227}.el-orb.dark{background:var(--dark)}
 .char-card-name{font-size:12px;font-weight:bold;color:#3a2a12;text-align:center;padding:5px 3px 0;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -545,10 +547,10 @@ body b,body strong{font-family:var(--art-font);font-weight:700;letter-spacing:.2
 /* 深色底（弹窗标题 / 对比抽屉标题）上的艺术字：亮金渐变 + 深色描边 */
 .modal-head #modalTitle,.compare-head>span{background-image:linear-gradient(180deg,#fffbe8 0%,#ffe9a8 28%,#e8b64b 54%,#b47a1c 80%,#8a5a14 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-stroke:.5px rgba(40,18,6,.9);filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
 /* 标题里的小字（英文名、计数、副标题）恢复正文字体，避免艺术字影响可读性 */
-.boss-name small,.setup-name small,.panel-title .panel-sub,.sec-title .cnt,.stabs-head span,.cmp-col-title small,.im-name small,.tip-title small,.lb-vtitle .muted{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif !important;font-weight:400;letter-spacing:0;background:none !important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--muted) !important;-webkit-text-fill-color:currentColor !important;-webkit-text-stroke:0 !important;filter:none !important}
+.boss-name small,.setup-name small,.panel-title .panel-sub,.sec-title .cnt,.stabs-head span,.cmp-col-title small,.im-name small,.tip-title small,.lb-vtitle .muted{font-family:var(--body-font) !important;font-weight:400;letter-spacing:0;background:none !important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--muted) !important;-webkit-text-fill-color:currentColor !important;-webkit-text-stroke:0 !important;filter:none !important}
 .modal-head #modalTitle small,.compare-head>span small{color:#f3e2c0 !important}
 /* 标签页上的职业名与方案名保持清晰黑体，避免小字号艺术字发虚 */
-.stab-job,.stab-feat-t{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif}
+.stab-job,.stab-feat-t{font-family:var(--body-font)}
 /* 加粗内联文字（正文里的 <b>）用艺术字字体，颜色沿用正文，保持可读 */
 .notice-box b,.side-tip b,.src-hint b,.setup-body b,.modal-body b{font-family:var(--art-font);font-weight:700}
 
@@ -594,7 +596,7 @@ body b,body strong{font-family:var(--art-font);font-weight:700;letter-spacing:.2
 .cm-score-box.wiki{background:linear-gradient(180deg,#eef6fd,#d8e9f7);border-color:#4a86b8;color:#16456b}
 .cm-score-box.gw{background:linear-gradient(180deg,#eefaf0,#d7efdb);border-color:#4a9a58;color:#1e5b2b}
 .cm-score-box.na{background:#f4f1ea;border-color:#c9c2b0;color:#8a8478}
-.cm-score-box.na .cs-val{font-size:13px;font-weight:bold;font-family:"Microsoft YaHei","PingFang SC",sans-serif;margin:5px 0 4px}
+.cm-score-box.na .cs-val{font-size:13px;font-weight:bold;font-family:var(--body-font);margin:5px 0 4px}
 .sb-src{display:block;font-size:9.5px;font-weight:400;color:#5a8a5f;margin-top:2px}
 .tp-wiki-score{font-size:12px;color:#16456b;background:#edf5fc;border:1px solid #bcd6ea;border-radius:5px;padding:3px 7px;margin:4px 0 2px;display:inline-block}
 .tp-wiki-score small{color:#5a7a95;font-size:10.5px}
@@ -1050,7 +1052,7 @@ body b,body strong{font-family:var(--art-font);font-weight:700;letter-spacing:.2
 .g26-path-node.type-reward{background:linear-gradient(180deg,#236b47,#15452d);border-color:#6fd19c}
 .g26-path-step{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:10.5px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center}
 .g26-path-txt{display:flex;flex-direction:column;line-height:1.25}
-.g26-path-txt b{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif !important;font-size:12px;color:#fff7df;letter-spacing:0}
+.g26-path-txt b{font-family:var(--body-font) !important;font-size:12px;color:#fff7df;letter-spacing:0}
 .g26-path-txt small{font-size:10.5px;color:#d6e3f3}
 .g26-path-arrow{color:#b98a2e;font-weight:bold;font-size:14px}
 .g26-rt-tip{margin-top:8px;font-size:12px;color:#4f4638;background:#faf5e8;border-left:3px solid var(--gold);padding:6px 9px;border-radius:0 6px 6px 0;line-height:1.6}
