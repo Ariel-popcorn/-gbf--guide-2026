@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/site-icon-512.png" width="128" alt="碧蓝幻想 2026 攻略站图标（Nier Classic Sky Gold）" />
+</p>
+
 # 碧蓝幻想（Granblue Fantasy）Boss 配队查询台 & 2026 新手进阶提升指引
 
 一个纯静态、开箱即用的《碧蓝幻想（GBF）》中文攻略查询网站，整合 **68 个常驻/高难 Boss、225 套公开配队与武器盘**，并新增 **「2026 新手进阶提升指引」** 与 **「攻略站覆盖审计报告」** 两大板块，支持直接托管到 GitHub Pages 在线访问。
